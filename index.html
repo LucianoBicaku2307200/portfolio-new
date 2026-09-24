@@ -371,6 +371,44 @@
     .exp-row .loc { text-align: left; }
   }
 
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-slider { position: relative; }
+  .cert-track {
+    display: flex; gap: 24px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .cert-track::-webkit-scrollbar { display: none; }
+  .cert {
+    flex: 0 0 calc((100% - 24px) / 2);
+    scroll-snap-align: start;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .cert .shot {
+    display: block; aspect-ratio: 1200 / 849; overflow: hidden;
+    border: 1px solid var(--rule); border-radius: 2px; background: var(--bg-2);
+  }
+  .cert .shot img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .cert .shot.dark { display: none; }
+  html[data-theme="dark"] .cert .shot.light { display: none; }
+  html[data-theme="dark"] .cert .shot.dark { display: block; }
+  .cert .name { font-family: var(--serif); font-size: clamp(22px, 2vw, 26px); line-height: 1.15; color: var(--ink); }
+  .cert .meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .cert-ctrl { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; }
+  .cert-btns { display: flex; gap: 8px; }
+  .cert-btn {
+    height: 40px; width: 40px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--rule); background: transparent; color: var(--ink);
+    font-size: 16px; transition: border-color 200ms, opacity 200ms;
+  }
+  .cert-btn:hover:not(:disabled) { border-color: var(--ink); }
+  .cert-btn:disabled { opacity: 0.35; cursor: default; }
+  @media (max-width: 760px) {
+    .cert { flex-basis: 100%; }
+  }
+
   /* ---------- AI PLATFORM FEATURE ---------- */
   .feature {
     background: var(--ink);
@@ -741,6 +779,24 @@
   </div>
 </section>
 
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sec-head">
+    <div class="num">03 / certifications</div>
+    <h2 class="reveal">Always <em>learning,</em> certificates to prove it.</h2>
+  </div>
+  <div class="cert-slider reveal">
+    <div class="cert-track" id="certTrack"></div>
+    <div class="cert-ctrl">
+      <div class="mono" id="certCount"></div>
+      <div class="cert-btns">
+        <button class="cert-btn" id="certPrev" aria-label="Previous certification">←</button>
+        <button class="cert-btn" id="certNext" aria-label="Next certification">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- AI FEATURE -->
 <section id="feature-section" style="max-width: var(--maxw)">
   <div class="feature reveal">
@@ -774,7 +830,7 @@
 <!-- PROJECTS -->
 <section id="projects">
   <div class="sec-head">
-    <div class="num">03 / selected work</div>
+    <div class="num">04 / selected work</div>
     <h2 class="reveal">Stores I've <em>helped get to the checkout.</em></h2>
   </div>
   <div class="proj-list" id="projList">
@@ -798,7 +854,7 @@
 <!-- SKILLS -->
 <section id="skills">
   <div class="sec-head">
-    <div class="num">04 / stack</div>
+    <div class="num">05 / stack</div>
     <h2 class="reveal">The tools I reach for <em>without thinking.</em></h2>
   </div>
   <div class="skills-grid">
@@ -931,6 +987,48 @@
     `;
     list.appendChild(a);
   });
+
+  // ---------- CERTIFICATIONS ----------
+  const CERTS = [
+    { file:"react-typescript-v3", title:"React and TypeScript, v3", meta:"Jul 20, 2026 · 4h 22m" },
+    { file:"next-js-v4", title:"Next.js Fundamentals, v4", meta:"Jul 11, 2026 · 6h 41m" },
+    { file:"intermediate-next-js", title:"Intermediate Next.js: Server Actions, Route Slots, &amp; State Management", meta:"Jul 11, 2026 · 3h 31m" },
+    { file:"intermediate-react-v6", title:"Intermediate React, v6: RSCs, Hooks, &amp; Performance", meta:"Jul 10, 2026 · 6h 22m" },
+    { file:"complete-react-v9", title:"Complete Intro to React, v9", meta:"Jul 9, 2026 · 8h 27m" },
+    { file:"fullstack-app-next-v4", title:"Build a Fullstack Next.js App, v4", meta:"Jul 8, 2026 · 7h 45m" },
+  ];
+  const certTrack = document.getElementById('certTrack');
+  const certPrev = document.getElementById('certPrev');
+  const certNext = document.getElementById('certNext');
+  const certCount = document.getElementById('certCount');
+  const certImg = (c, mode) => {
+    const suffix = mode === 'dark' ? '-dark' : '';
+    return `<div class="shot ${mode}">
+      <img src="uploads/certifications/previews/${c.file}${suffix}.jpg" alt="${c.title} certificate" />
+    </div>`;
+  };
+  CERTS.forEach(c => {
+    const el = document.createElement('article');
+    el.className = 'cert';
+    el.innerHTML = `${certImg(c, 'light')}${certImg(c, 'dark')}
+      <div class="name">${c.title}</div>
+      <div class="meta">${c.meta}</div>`;
+    certTrack.appendChild(el);
+  });
+  const certStep = () => certTrack.querySelector('.cert').offsetWidth + 24;
+  const updateCerts = () => {
+    const perView = Math.round(certTrack.clientWidth / certStep()) || 1;
+    const idx = Math.round(certTrack.scrollLeft / certStep());
+    const last = Math.min(idx + perView, CERTS.length);
+    certCount.textContent = `${String(idx + 1).padStart(2,'0')}${last > idx + 1 ? '–' + String(last).padStart(2,'0') : ''} / ${String(CERTS.length).padStart(2,'0')}`;
+    certPrev.disabled = certTrack.scrollLeft <= 1;
+    certNext.disabled = certTrack.scrollLeft + certTrack.clientWidth >= certTrack.scrollWidth - 1;
+  };
+  certPrev.addEventListener('click', () => certTrack.scrollBy({ left: -certStep(), behavior: 'smooth' }));
+  certNext.addEventListener('click', () => certTrack.scrollBy({ left: certStep(), behavior: 'smooth' }));
+  certTrack.addEventListener('scroll', updateCerts, { passive: true });
+  window.addEventListener('resize', updateCerts);
+  updateCerts();
 
   // ---------- SCROLL REVEAL ----------
   const io = new IntersectionObserver((entries) => {
