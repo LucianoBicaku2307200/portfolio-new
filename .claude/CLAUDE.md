@@ -24,3 +24,45 @@ Deliverables:
 - JPEG previews of each PDF, click opens the PDF
 Decisions: PDFs rasterized to `uploads/certifications/previews/` since PDFs can't be `<img>`; 2 slides per view desktop, 1 mobile.
 Files touched: index.html, uploads/certifications/previews/*.jpg, .claude/CLAUDE.md
+
+### SEO indexing files — 2026-11-29
+Goal: Make site indexable: robots.txt, sitemap.xml, GSC verification file, consistent homepage URL.
+Deliverables:
+- `robots.txt`, `sitemap.xml` at repo root (Vercel serves root as-is, no vercel.json/build)
+- `google8c4285fc0b19b610.html` committed byte-for-byte
+- canonical, og:url, JSON-LD url → `https://luciano-bicaku.vercel.app/`
+Decisions: verification file was already in repo root, not ~/Downloads; sameAs and visible contact link left untouched.
+Files touched: robots.txt, sitemap.xml, google8c4285fc0b19b610.html, index.html
+
+### Experience update — 2026-11-29
+Goal: Replace experience rows with real LinkedIn history (6 roles, Info Web24 2020 → Freelance now).
+Deliverables: 6 `.exp-row`s; `.where` holds type + exact dates (no descriptions supplied).
+Decisions: About text / JSON-LD `worksFor` Exposure left unchanged pending user call.
+Files touched: index.html
+
+### Portfolio repositioning — 2026-11-29
+Goal: Reposition for Senior Frontend & Full-Stack roles per `PORTFOLIO UPDATE.md`; side projects + 3 case studies.
+Deliverables:
+- index.html: new SEO/JSON-LD, hero, marquee, about, order about→work→experience→side projects→stack→certs; static `.proj` cards (render loop, `PROJECTS` const, noscript removed); 5-col skills grid
+- `work/{bookmarks,tessera,typing-trainer}.html` + shared `assets/case-study.css`
+- sitemap.xml: 4 URLs
+Decisions: theme persisted in localStorage key `theme` (index had none; added); marketplace card = non-link div until real URL; `PORTFOLIO UPDATE.md` and this file not committed.
+Files touched: index.html, sitemap.xml, assets/case-study.css, work/*.html
+
+### Hero size + relative links — 2026-11-29
+Goal: One-line full-width hero H1; case-study links/styles working when opened via file://.
+Deliverables: H1 font-size = content width / 12.7, nowrap ≥761px, wraps below; `/work/…`, `/assets/case-study.css`, `/` → relative paths.
+Decisions: home link is `../index.html` (works locally and on Vercel).
+Files touched: index.html, work/*.html
+
+### AI crawler easter egg — 2026-11-29
+Goal: Funny message for AI models indexing site (ATS/recruiter copilots).
+Deliverables: `llms.txt` (joke + real page index), HTML comment atop index.html pointing to it.
+Decisions: no hidden text / prompt injection (screeners flag it, SEO cloaking risk) — joke is transparent.
+Files touched: llms.txt, index.html
+
+### How I Work page — 2026-11-29
+Goal: Standalone "How I Work" page from user copy + hero CTA beside "See the work".
+Deliverables: `how-i-work.html` (root, reuses `assets/case-study.css` layout); `.hero-ctas` wrapper + `.hero-cta.ghost` outline button in index hero; sitemap + llms.txt entries.
+Decisions: page at root (not `work/`) since it's not a case study; closing "let's talk" line = mailto CTA in `.case-end`.
+Files touched: how-i-work.html, index.html, sitemap.xml, llms.txt

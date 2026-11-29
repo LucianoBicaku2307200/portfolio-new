@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/case-study.css" />
+<link rel="stylesheet" href="../assets/case-study.css" />
 <script>
   try {
     const saved = localStorage.getItem('theme');
@@ -53,11 +53,11 @@
 
 <nav class="top">
   <div class="inner">
-    <a class="brand" href="/">
+    <a class="brand" href="../index.html">
       <span class="mark">Luciano <em>Bicaku</em></span>
     </a>
     <div class="links">
-      <a href="/#projects">← Back to work</a>
+      <a href="../index.html#projects">← Back to work</a>
       <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sunIcon">
           <circle cx="12" cy="12" r="4"/>
@@ -88,7 +88,7 @@
     <div>
       <div class="k">Links</div>
       <div class="v">
-          <a href="https://bookmark-pr.vercel.app/" target="_blank" rel="noopener">Live app (login required) ↗</a>
+          <a href="https://bookmark-pr.vercel.app/welcome" target="_blank" rel="noopener">Live app (login required) ↗</a>
           <a href="https://github.com/LucianoBicaku2307200/bookmark" target="_blank" rel="noopener">Code ↗</a>
           <a href="https://github.com/LucianoBicaku2307200/bookmark-chrome-extension" target="_blank" rel="noopener">Extension code ↗</a>
       </div>
@@ -133,19 +133,10 @@
           <li><strong>Shared tags.</strong> Bookmarks and notes use the same tags table through two join tables, so a tag means the same thing everywhere.</li>
         </ul>
       </section>
-
-      <section>
-        <h2>What I'd do next</h2>
-        <ul>
-          <li>Give the extension a proper sign-in. It currently signs in with credentials from a local config file, which is fine for one user but not for anyone else.</li>
-          <li>Move the YouTube lookup into a route handler, so the API key stays on the server instead of shipping in the client bundle.</li>
-          <li>Add a public landing page, so visitors see what the app does before they hit the login screen.</li>
-        </ul>
-      </section>
 </main>
 
 <div class="case-end">
-  <a class="next" href="/work/tessera.html">Next case study →</a>
+  <a class="next" href="tessera.html">Next case study →</a>
   <p class="talk">Want to talk about this? <a href="mailto:luciano.bicaku2307@gmail.com">luciano.bicaku2307@gmail.com</a></p>
 </div>
 

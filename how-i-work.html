@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How I Work · Luciano Bicaku</title>
+<meta name="description" content="How Luciano Bicaku, a senior frontend engineer and tech lead in Tirana, approaches the work: systems first, simple tools, AI with context, foundations, performance and accessibility." />
+<meta name="author" content="Luciano Bicaku" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://luciano-bicaku.vercel.app/how-i-work.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://luciano-bicaku.vercel.app/how-i-work.html" />
+<meta property="og:title" content="How I Work · Luciano Bicaku" />
+<meta property="og:description" content="How Luciano Bicaku, a senior frontend engineer and tech lead in Tirana, approaches the work: systems first, simple tools, AI with context, foundations, performance and accessibility." />
+<meta property="og:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How I Work · Luciano Bicaku" />
+<meta name="twitter:description" content="How Luciano Bicaku, a senior frontend engineer and tech lead in Tirana, approaches the work: systems first, simple tools, AI with context, foundations, performance and accessibility." />
+<meta name="twitter:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
+
+<!-- JSON-LD structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How I Work",
+  "datePublished": "2026-11-29",
+  "url": "https://luciano-bicaku.vercel.app/how-i-work.html",
+  "author": {
+    "@type": "Person",
+    "name": "Luciano Bicaku",
+    "url": "https://luciano-bicaku.vercel.app/"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/case-study.css" />
+<script>
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  } catch(e) {}
+</script>
+</head>
+<body>
+
+<nav class="top">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <span class="mark">Luciano <em>Bicaku</em></span>
+    </a>
+    <div class="links">
+      <a href="index.html">← Back home</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sunIcon">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="mono">Nov 29, 2026 · @Luciano</div>
+  <h1>How I <em>work.</em></h1>
+  <p class="lede">I'm Luciano, a senior frontend engineer and tech lead based in Tirana, Albania. For six years I've built with React, Next.js and TypeScript, much of it on BigCommerce storefronts for teams across the UK and Europe. This is how I approach the work, so you know what to expect before we talk.</p>
+  <div class="case-meta">
+    <div>
+      <div class="k">Based</div>
+      <div class="v">Tirana, Albania · remote</div>
+    </div>
+    <div>
+      <div class="k">Time zone</div>
+      <div class="v">CET, full overlap with UK &amp; EU</div>
+    </div>
+    <div>
+      <div class="k">Stack</div>
+      <div class="v">React · Next.js · TypeScript · Node · Supabase · BigCommerce · Claude Code · Cursor</div>
+    </div>
+    <div>
+      <div class="k">Links</div>
+      <div class="v">
+          <a href="mailto:luciano.bicaku2307@gmail.com">Email ↗</a>
+          <a href="https://www.linkedin.com/in/luciano-bicaku-0403871a0/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/LucianoBicaku2307200" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="case-body">
+      <section>
+        <h2>I start with the system, not the screen</h2>
+        <p>Before I write a component, I want to know how the data moves, where the constraints are and what will break first. The UI is the last layer of a system, and most of the bugs I fix live underneath it.</p>
+        <p>One example: a BigCommerce storefront was losing Lighthouse Best Practices points, and the theme code looked clean. I traced the penalty to a cookie set by a third-party Noticeable widget. Finding the real cause beats patching the symptom.</p>
+      </section>
+
+      <section>
+        <h2>Efficiency over hype</h2>
+        <p>I pick the simplest tool that solves the problem, then stop adding. I'd rather ship something plain that works than something trendy that needs explaining.</p>
+        <p>When I designed my personal feed system, the first version ran a local language model. It didn't need one. Now n8n simply pulls posts in as markdown and a daily scheduled AI task summarizes them: fewer moving parts, same result.</p>
+      </section>
+
+      <section>
+        <h2>AI is part of how I build</h2>
+        <p>I use Claude Code and Cursor every day, and I review everything they produce. The real gains come from giving them the right context, so that's where I put my effort.</p>
+        <ul>
+          <li><strong>A docs wiki for BigCommerce.</strong> I filtered about 1,400 pages of BigCommerce documentation into an LLM-ready wiki, so the AI answers from the real docs instead of guessing.</li>
+          <li><strong>Tickets in build order.</strong> I built a Claude Code workflow that reads Linear tickets and groups them into a logical build sequence before work starts.</li>
+          <li><strong>References into specs.</strong> Next, I'm building a set of Claude skills that turn reference sites, screenshots and screen recordings into design and motion specs I can build from.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Foundations first, then reuse</h2>
+        <p>I set up design tokens and core components before I build pages. It costs a little time at the start and saves a lot of rework later.</p>
+        <p>On my current Stencil theme, the tokens came first, and components and animations are built on top of them so nothing gets made twice. My own projects work the same way: my CRM template reuses components already in my repo, and I merged three separate apps into one codebase instead of maintaining each on its own.</p>
+      </section>
+
+      <section>
+        <h2>Performance and accessibility are part of done</h2>
+        <p>A feature isn't finished when it renders. It's finished when it's fast, accessible and measured.</p>
+        <p>I work against Core Web Vitals and Lighthouse, and I fix what they find. On one BigCommerce storefront that meant fixing color contrast, adding a missing <code>&lt;main&gt;</code> landmark and labelling the pagination links. Small changes, but they decide whether a real person can use the store.</p>
+      </section>
+
+      <section>
+        <h2>Leading a team</h2>
+        <p>At Eurostep Commerce I was promoted from frontend developer to team lead. The role added mentoring, sprint planning, CI/CD and being the main point of contact for clients.</p>
+        <p>The part I care about most is planning: breaking work into tickets that make sense and putting them in an order the team can actually build. When the next step is obvious, people move faster and review has less to catch.</p>
+      </section>
+
+      <section>
+        <h2>I build for myself, too</h2>
+        <p>Side projects are where I try ideas before they reach client work.</p>
+        <ul>
+          <li><strong>A bookmark system:</strong> a Next.js app, a Chrome extension and a Supabase PWA in one project, storing the videos, repos, prompts and posts I want to keep.</li>
+          <li><strong>A personal AI feed:</strong> n8n pulls dev.to, Medium and my bookmarks into my Obsidian vault, and Claude writes a daily digest with a short note on why each item matters.</li>
+          <li><strong>A BigCommerce Marketplace theme,</strong> built token-first from the ground up.</li>
+        </ul>
+        <p>Right now these projects are pushing me toward full-stack and AI-integrated web development: more backend, and AI built into products rather than only into my editor.</p>
+      </section>
+
+      <section>
+        <h2>Working with me</h2>
+        <p>I work remotely from Tirana on Central European Time, which overlaps a full working day with the UK and Europe. Here's what you can expect:</p>
+        <ul>
+          <li>Questions early, so we build the right thing the first time.</li>
+          <li>A plan before code, broken into steps you can follow and track.</li>
+          <li>Fast, accessible work that's measured, not just shipped.</li>
+          <li>Straight answers: honest estimates and no buzzwords.</li>
+        </ul>
+      </section>
+</main>
+
+<div class="case-end">
+  <a class="next" href="mailto:luciano.bicaku2307@gmail.com">If that sounds like how you like to work, let's talk →</a>
+  <p class="talk">Or see the work first: <a href="index.html#projects">projects &amp; case studies</a></p>
+</div>
+
+<footer>
+  <div>© 2026 · Luciano Bicaku · Tirana → World</div>
+  <div>Designed &amp; built with patience and too much coffee. <a href="https://github.com/LucianoBicaku2307200/portfolio-new" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const sunIcon = document.getElementById('sunIcon');
+  const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  const sunSVG  = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  let theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    sunIcon.innerHTML = t === 'dark' ? moonSVG : sunSVG;
+    try { localStorage.setItem('theme', t); } catch(e) {}
+  }
+  applyTheme(theme);
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+  });
+</script>
+</body>
+</html>
