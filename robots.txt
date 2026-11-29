@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://luciano-bicaku.vercel.app/sitemap.xml
