@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tessera — Case study · Luciano Bicaku</title>
+<meta name="description" content="A design system built into BigCommerce's Cornerstone theme: tokens merchants can edit, utility classes, and a set of component primitives." />
+<meta name="author" content="Luciano Bicaku" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://luciano-bicaku.vercel.app/work/tessera.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://luciano-bicaku.vercel.app/work/tessera.html" />
+<meta property="og:title" content="Tessera — Case study · Luciano Bicaku" />
+<meta property="og:description" content="A design system built into BigCommerce's Cornerstone theme: tokens merchants can edit, utility classes, and a set of component primitives." />
+<meta property="og:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Tessera — Case study · Luciano Bicaku" />
+<meta name="twitter:description" content="A design system built into BigCommerce's Cornerstone theme: tokens merchants can edit, utility classes, and a set of component primitives." />
+<meta name="twitter:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
+
+<!-- JSON-LD structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Tessera",
+  "description": "A design system built into BigCommerce's Cornerstone theme: tokens merchants can edit, utility classes, and a set of component primitives.",
+  "url": "https://luciano-bicaku.vercel.app/work/tessera.html",
+  "author": {
+    "@type": "Person",
+    "name": "Luciano Bicaku",
+    "url": "https://luciano-bicaku.vercel.app/"
+  },
+  "codeRepository": "https://github.com/LucianoBicaku2307200/Tessera"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/case-study.css" />
+<script>
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  } catch(e) {}
+</script>
+</head>
+<body>
+
+<nav class="top">
+  <div class="inner">
+    <a class="brand" href="/">
+      <span class="mark">Luciano <em>Bicaku</em></span>
+    </a>
+    <div class="links">
+      <a href="/#projects">← Back to work</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sunIcon">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="mono">case study</div>
+  <h1>Tessera: <em>a design-token system</em> for BigCommerce Stencil.</h1>
+  <p class="lede">A design system built into BigCommerce's Cornerstone theme: tokens merchants can edit, utility classes, and a set of component primitives.</p>
+  <div class="case-meta">
+    <div>
+      <div class="k">Role</div>
+      <div class="v">Solo developer</div>
+    </div>
+    <div>
+      <div class="k">Timeline</div>
+      <div class="v">Apr — May 2026</div>
+    </div>
+    <div>
+      <div class="k">Stack</div>
+      <div class="v">BigCommerce Stencil · Cornerstone · Handlebars · SCSS · Webpack</div>
+    </div>
+    <div>
+      <div class="k">Links</div>
+      <div class="v">
+          <a href="https://github.com/LucianoBicaku2307200/Tessera" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="case-body">
+      <section>
+        <h2>The problem</h2>
+        <p>Cornerstone, BigCommerce's base theme, is where most Stencil projects start, and every new store ends up re-solving the same things: colours, type scale, spacing, buttons, form styles. Those values get hard-coded in SCSS, so a rebrand turns into search-and-replace, and merchants can't change much without a developer. I wanted a foundation where design decisions live in one place and merchants can tune them from the theme editor.</p>
+      </section>
+
+      <section>
+        <h2>What I built</h2>
+        <ul>
+          <li><strong>Design tokens in the theme config:</strong> a neutral and an accent colour scale, semantic colours (success, warning, error and info, each with a background), a type scale from display sizes down to body, breakpoints and a max content width.</li>
+          <li><strong>111 new theme settings</strong> in <code>schema.json</code>, so merchants can edit the tokens in the theme editor.</li>
+          <li><strong>Responsive type tokens</strong> for mobile.</li>
+          <li><strong>Utility classes</strong> for grid, width and spacing, with variations.</li>
+          <li><strong>Component primitives:</strong> buttons; form inputs (text, number, password, date, select, radio, multiline and selector); badges; tooltips; pagination; breadcrumbs; and an SVG icon set added to the theme's sprite.</li>
+          <li><strong>A design-tokens page:</strong> a custom page template that renders every token and component on a live store.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <p>Tokens live in <code>config.json</code> and are exposed as settings in <code>schema.json</code>. Tessera's SCSS reads them through Stencil's <code>stencilColor()</code> and config helpers, so a value changed in the theme editor flows through every component that uses it. Tessera compiles to its own stylesheet, <code>tessera.css</code>, which loads alongside Cornerstone's <code>theme.css</code> rather than being merged into it.</p>
+      </section>
+
+      <section>
+        <h2>Decisions worth talking about</h2>
+        <ul>
+          <li><strong>A separate stylesheet.</strong> Keeping Tessera out of <code>theme.css</code> means the two cache independently, and Tessera can change without touching the base theme.</li>
+          <li><strong>Tokens as theme settings, not SCSS constants.</strong> Developers and merchants work from the same source of truth.</li>
+          <li><strong>Prefixed names.</strong> Every token is namespaced <code>tessera-*</code>, so nothing collides with Cornerstone's own settings.</li>
+          <li><strong>Documentation inside the theme.</strong> The design-tokens page renders with the store's real configuration, so what you see is what ships.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What I'd do next</h2>
+        <ul>
+          <li>Rebuild more of Cornerstone's components on top of the primitives.</li>
+          <li>Use the same tokens as the target for my AI theme builder, so generated components come out on-brand by default.</li>
+        </ul>
+      </section>
+</main>
+
+<div class="case-end">
+  <a class="next" href="/work/typing-trainer.html">Next case study →</a>
+  <p class="talk">Want to talk about this? <a href="mailto:luciano.bicaku2307@gmail.com">luciano.bicaku2307@gmail.com</a></p>
+</div>
+
+<footer>
+  <div>© 2026 · Luciano Bicaku · Tirana → World</div>
+  <div>Designed &amp; built with patience and too much coffee. <a href="https://github.com/LucianoBicaku2307200/portfolio-new" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const sunIcon = document.getElementById('sunIcon');
+  const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  const sunSVG  = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  let theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    sunIcon.innerHTML = t === 'dark' ? moonSVG : sunSVG;
+    try { localStorage.setItem('theme', t); } catch(e) {}
+  }
+  applyTheme(theme);
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+  });
+</script>
+</body>
+</html>

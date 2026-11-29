@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Luciano Bicaku — Frontend Engineer</title>
-<meta name="description" content="Frontend engineer with 6+ years building eCommerce storefronts on BigCommerce, Shopify, and headless React stacks. Currently building an AI-powered theme platform. Open to senior & lead roles." />
+<title>Luciano Bicaku — Senior Frontend &amp; Full-Stack Engineer</title>
+<meta name="description" content="Senior frontend &amp; full-stack engineer (React, Next.js, TypeScript, Node). 6+ years shipping web apps and e-commerce. Now building AI-powered tools." />
 <meta name="author" content="Luciano Bicaku" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://luciano-bicaku.vercel.app/" />
@@ -12,16 +12,16 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://luciano-bicaku.vercel.app/" />
-<meta property="og:title" content="Luciano Bicaku — Frontend Engineer" />
-<meta property="og:description" content="Frontend engineer with 6+ years building eCommerce storefronts on BigCommerce, Shopify, and headless React stacks. Currently building an AI-powered theme platform." />
+<meta property="og:title" content="Luciano Bicaku — Senior Frontend &amp; Full-Stack Engineer" />
+<meta property="og:description" content="Senior frontend &amp; full-stack engineer (React, Next.js, TypeScript, Node). 6+ years shipping web apps and e-commerce. Now building AI-powered tools." />
 <meta property="og:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="Luciano Bicaku" />
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Luciano Bicaku — Frontend Engineer" />
-<meta name="twitter:description" content="Frontend engineer with 6+ years building eCommerce storefronts on BigCommerce, Shopify, and headless React stacks. Currently building an AI-powered theme platform." />
+<meta name="twitter:title" content="Luciano Bicaku — Senior Frontend &amp; Full-Stack Engineer" />
+<meta name="twitter:description" content="Senior frontend &amp; full-stack engineer (React, Next.js, TypeScript, Node). 6+ years shipping web apps and e-commerce. Now building AI-powered tools." />
 <meta name="twitter:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
 
 <!-- JSON-LD structured data -->
@@ -30,8 +30,8 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Luciano Bicaku",
-  "jobTitle": "Senior Frontend Engineer",
-  "description": "Frontend engineer with 6+ years building eCommerce storefronts on BigCommerce, Shopify, and headless React stacks.",
+  "jobTitle": "Senior Frontend & Full-Stack Engineer",
+  "description": "Senior frontend & full-stack engineer (React, Next.js, TypeScript, Node). 6+ years shipping web apps and e-commerce. Now building AI-powered tools.",
   "url": "https://luciano-bicaku.vercel.app/",
   "email": "luciano.bicaku2307@gmail.com",
   "address": {
@@ -39,14 +39,11 @@
     "addressLocality": "Tirana",
     "addressCountry": "AL"
   },
-  "knowsAbout": ["React", "Next.js", "TypeScript", "BigCommerce", "Shopify", "eCommerce", "Headless Commerce", "AI", "Anthropic API"],
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Exposure"
-  },
+  "knowsAbout": ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Supabase", "Full-Stack Development", "Progressive Web Apps", "Design Systems", "Anthropic API", "Vercel AI SDK", "BigCommerce", "Shopify", "Headless Commerce"],
   "sameAs": [
     "https://luciano-bicaku.vercel.app",
-    "https://www.linkedin.com/in/luciano-bicaku-0403871a0/"
+    "https://www.linkedin.com/in/luciano-bicaku-0403871a0/",
+    "https://github.com/LucianoBicaku2307200"
   ]
 }
 </script>
@@ -532,6 +529,15 @@
   .proj:hover .name { color: var(--accent); }
   .proj:hover .arrow-link { opacity: 1; transform: translate(-20px,-50%); }
   .proj:hover .tech span { border-color: var(--ink-3); color: var(--ink); }
+  div.proj { cursor: default; }
+  .proj-group + .proj-group { margin-top: 96px; }
+  .proj-group > .mono { color: var(--ink-3); margin-bottom: 28px; }
+  .proj-group .feature { margin-bottom: 56px; }
+  .proj-intro {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.8vw, 36px);
+    line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 32px; color: var(--ink);
+  }
+  .proj-intro em { color: var(--ink-3); }
   @media (max-width: 980px) {
     .proj { grid-template-columns: 40px 1fr; }
     .proj .desc, .proj .tech { grid-column: 1 / -1; }
@@ -541,7 +547,7 @@
 
   /* ---------- SKILLS ---------- */
   .skills-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px;
   }
   .skills-grid .group h4 {
     font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
@@ -557,6 +563,9 @@
   }
   .skills-grid .group li:hover { color: var(--accent); padding-left: 10px; }
   .skills-grid .group li .dim { color: var(--ink-3); font-style: italic; font-size: 14px; margin-left: 4px; }
+  @media (max-width: 1100px) {
+    .skills-grid { grid-template-columns: repeat(3, 1fr); }
+  }
   @media (max-width: 980px) {
     .skills-grid { grid-template-columns: 1fr 1fr; }
   }
@@ -599,6 +608,8 @@
     .contact-meta { grid-template-columns: 1fr; }
   }
 
+  footer a { color: var(--ink-2); }
+  footer a:hover { color: var(--accent); }
   footer {
     padding: 32px var(--pad) 40px;
     border-top: 1px solid var(--rule);
@@ -650,8 +661,9 @@
     </a>
     <div class="links">
       <a href="#about">About</a>
-      <a href="#experience">Experience</a>
       <a href="#projects">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#side-projects">Side projects</a>
       <a href="#contact">Contact</a>
       <a class="cv-link" href="/assets/Luciano Bicaku — Senior eCommerce Engineer.pdf" target="_blank" rel="noopener" id="cvLink">CV ↓</a>
       <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
@@ -669,7 +681,7 @@
   <div class="hero-meta">
     <div class="cell">
       <div class="mono">currently</div>
-      <div class="v"><span class="dot"></span>Open to senior roles</div>
+      <div class="v"><span class="dot"></span>Open to senior frontend &amp; full-stack roles</div>
     </div>
     <div class="cell">
       <div class="mono">based in</div>
@@ -677,24 +689,24 @@
     </div>
     <div class="cell">
       <div class="mono">portfolio</div>
-      <div class="v">2019 — 2026 · <em>vol. ix</em></div>
+      <div class="v">2020 — 2026 · <em>vol. ix</em></div>
     </div>
   </div>
 
-  <h1 class="title" aria-label="Frontend engineer with a soft spot for commerce.">
-    <span class="row"><span class="word-anim">Frontend</span></span>
-    <span class="row"><span class="word-anim w2 it">engineer</span></span>
-    <span class="row"><span class="word-anim w3">with a soft spot</span></span>
-    <span class="row"><span class="word-anim w4 it">for commerce.</span></span>
+  <h1 class="title" aria-label="Full-stack engineer, frontend at heart.">
+    <span class="row"><span class="word-anim">Full-stack</span></span>
+    <span class="row"><span class="word-anim w2 it">engineer,</span></span>
+    <span class="row"><span class="word-anim w3">frontend</span></span>
+    <span class="row"><span class="word-anim w4 it">at heart.</span></span>
   </h1>
 
   <div class="hero-sub">
     <p class="lede reveal d2">
-      Six years building the storefronts you've probably bought from — <em>now teaching AI to build them too.</em>
+      Six years shipping web apps and storefronts you've probably used — <em>now building AI into them.</em>
     </p>
     <div class="right reveal d3">
       <div class="desc">
-        I ship production-grade eCommerce on BigCommerce, Shopify and headless React stacks. Lately I'm building an AI-powered theme &amp; widget platform that turns plain English into brand-consistent components.
+        I build React, Next.js and TypeScript apps, and the Node and Supabase/Postgres backends they need. A lot of that work has been e-commerce on BigCommerce, Shopify and headless stacks. Right now I'm building an AI platform that turns plain English into brand-consistent UI components.
       </div>
       <a class="hero-cta" href="#projects">
         See the work <span class="arrow">→</span>
@@ -706,7 +718,7 @@
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="track">
-    <span><em>react</em> · next.js · typescript · <span class="star">✦</span> · bigcommerce · stencil · <em>shopify</em> · hydrogen · headless · anthropic · vercel ai · <span class="star">✦</span> · scss · node · postgres · <em>react</em> · next.js · typescript · <span class="star">✦</span> · bigcommerce · stencil · <em>shopify</em> · hydrogen · headless · anthropic · vercel ai · <span class="star">✦</span> · scss · node · postgres ·&nbsp;</span>
+    <span><em>react</em> · next.js · typescript · node · postgres · supabase · pwa · <span class="star">✦</span> · anthropic · vercel ai sdk · <span class="star">✦</span> · bigcommerce · stencil · <em>shopify</em> · headless · <span class="star">✦</span> · <em>react</em> · next.js · typescript · node · postgres · supabase · pwa · <span class="star">✦</span> · anthropic · vercel ai sdk · <span class="star">✦</span> · bigcommerce · stencil · <em>shopify</em> · headless · <span class="star">✦</span> ·&nbsp;</span>
   </div>
 </div>
 
@@ -714,7 +726,7 @@
 <section id="about">
   <div class="sec-head">
     <div class="num">01 / about</div>
-    <h2 class="reveal">A frontend engineer, <em>some of the time.</em></h2>
+    <h2 class="reveal">A frontend engineer who <em>kept going down the stack.</em></h2>
   </div>
   <div class="about-grid">
     <div class="portrait reveal">
@@ -723,105 +735,18 @@
     </div>
     <div class="about-body">
       <p class="reveal d1">
-        I've spent the last six years <em>writing the small, careful code</em> that turns design into something you can actually click — most of it for eCommerce.
+        I've spent six years <em>turning designs into fast, accessible interfaces</em> people actually use. I started out full-stack — AWS serverless, Firebase, MongoDB and MySQL — then built a React/Redux CRM at Arkevo Group.
       </p>
       <p class="small reveal d2">
-        I started as a junior at a Tirana agency, became Team Leader at Eurostep SRL, and most recently led frontend work at Exposure, a UK BigCommerce specialist. Along the way I've built custom checkouts, re-platformed stores, mentored developers, and integrated more third-party services than I'd care to admit.
+        Then commerce took over. I grew into Team Lead at Eurostep Commerce, built a headless watch marketplace and CRM in Next.js at contenance GmbH, and now freelance for BigCommerce agencies, including Exposure in the UK. Along the way I've built custom React/TypeScript checkouts, re-platformed stores, run sprints, set up CI/CD, mentored developers, and integrated more third-party APIs than I'd care to admit.
       </p>
       <p class="small reveal d3">
-        These days I'm split between two things I love: shipping serious commerce frontends, and figuring out where AI actually belongs inside them. Outside of code, I'm easily found near coffee, espadrilles, or a half-finished side project.
+        These days I also build full products on my own time, and I'm looking for a team where I can own features from the database to the UI. Outside of code, I'm easily found near coffee, espadrilles, or a half-finished side project.
       </p>
       <div class="about-meta reveal d4">
         <div class="item"><div class="k">Years</div><div class="v">6+</div></div>
-        <div class="item"><div class="k">Stores shipped</div><div class="v">20+</div></div>
+        <div class="item"><div class="k">Production sites</div><div class="v">20+</div></div>
         <div class="item"><div class="k">Timezone</div><div class="v">CET/CEST</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="sec-head">
-    <div class="num">02 / experience</div>
-    <h2 class="reveal">A trail of <em>tickets, sprints,</em> and shipping days.</h2>
-  </div>
-  <div class="exp-list">
-
-    <div class="exp-row reveal">
-      <div class="when">2024 — 2025</div>
-      <div class="role">Senior Frontend Engineer<br/><em>Exposure</em></div>
-      <div class="where">BigCommerce themes, Bloomreach integrations, code review across the agency's client portfolio.</div>
-      <div class="loc">Remote · UK</div>
-    </div>
-
-    <div class="exp-row reveal d1">
-      <div class="when">2022 — 2024</div>
-      <div class="role">Technical Lead &amp; Team Leader<br/><em>Eurostep SRL</em></div>
-      <div class="where">Led a frontend squad building BigCommerce storefronts &amp; custom React checkouts. Sprint planning, mentoring, architecture.</div>
-      <div class="loc">Hybrid · IT</div>
-    </div>
-
-    <div class="exp-row reveal d2">
-      <div class="when">2020 — 2022</div>
-      <div class="role">Senior Frontend Developer<br/><em>Eurostep SRL</em></div>
-      <div class="where">Stencil themes, React widgets, multi-store integrations. Promoted from mid → senior → lead.</div>
-      <div class="loc">Tirana · AL</div>
-    </div>
-
-    <div class="exp-row reveal d3">
-      <div class="when">2019 — 2020</div>
-      <div class="role">Frontend Developer<br/><em>Freelance &amp; agency work</em></div>
-      <div class="where">First production code. Marketing sites, small SaaS UIs, learning everything the hard way.</div>
-      <div class="loc">Tirana · AL</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="sec-head">
-    <div class="num">03 / certifications</div>
-    <h2 class="reveal">Always <em>learning,</em> certificates to prove it.</h2>
-  </div>
-  <div class="cert-slider reveal">
-    <div class="cert-track" id="certTrack"></div>
-    <div class="cert-ctrl">
-      <div class="mono" id="certCount"></div>
-      <div class="cert-btns">
-        <button class="cert-btn" id="certPrev" aria-label="Previous certification">←</button>
-        <button class="cert-btn" id="certNext" aria-label="Next certification">→</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- AI FEATURE -->
-<section id="feature-section" style="max-width: var(--maxw)">
-  <div class="feature reveal">
-    <div class="label"><span class="blink"></span> currently building · 2026</div>
-    <h3>An AI that builds <em>BigCommerce themes</em> from a sentence.</h3>
-    <div class="grid">
-      <div>
-        <div class="desc">
-          A widget &amp; theme platform that pairs a full design-token system with an Anthropic-powered generation layer. Type what you want, get brand-consistent React + Stencil components — ready to drop into a store.
-        </div>
-        <ul>
-          <li>Design token system (color, type, space)</li>
-          <li>Extended widget builder UI</li>
-          <li>Anthropic API + Vercel AI SDK</li>
-          <li>BigCommerce Storefront API</li>
-          <li>Brand-consistent code generation</li>
-          <li>One-click theme injection</li>
-        </ul>
-      </div>
-      <div class="prompt-demo" aria-hidden="true">
-        <span class="line you">build me a hero with a video background, bold serif headline, and a sticky CTA</span>
-        <span class="line ai">generating...</span>
-        <span class="line ai">→ Hero.tsx · 142 lines</span>
-        <span class="line ai">→ Hero.module.scss · 64 lines</span>
-        <span class="line ai">→ tokens.match(brand)<span class="cursor"></span></span>
       </div>
     </div>
   </div>
@@ -830,25 +755,206 @@
 <!-- PROJECTS -->
 <section id="projects">
   <div class="sec-head">
-    <div class="num">04 / selected work</div>
-    <h2 class="reveal">Stores I've <em>helped get to the checkout.</em></h2>
+    <div class="num">02 / selected work</div>
+    <h2 class="reveal">Things I've built, <em>and stores I've shipped.</em></h2>
   </div>
-  <div class="proj-list" id="projList">
-    <!-- injected by JS -->
+  <div class="proj-group">
+    <div class="mono">Products</div>
+    <div class="feature reveal">
+      <div class="label"><span class="blink"></span> currently building · 2026</div>
+      <h3>An AI that builds <em>BigCommerce themes</em> from a sentence.</h3>
+      <div class="grid">
+        <div>
+          <div class="desc">
+            A full-stack product I'm designing and building: a design-token system, a generation layer on the Anthropic API + Vercel AI SDK, and BigCommerce Storefront API integration. Type what you want, get brand-consistent React + Stencil components ready to drop into a store.
+          </div>
+          <ul>
+            <li>Design token system (color, type, space)</li>
+            <li>Extended widget builder UI</li>
+            <li>Anthropic API + Vercel AI SDK</li>
+            <li>BigCommerce Storefront API</li>
+            <li>Brand-consistent code generation</li>
+            <li>One-click theme injection</li>
+          </ul>
+        </div>
+        <div class="prompt-demo" aria-hidden="true">
+          <span class="line you">build me a hero with a video background, bold serif headline, and a sticky CTA</span>
+          <span class="line ai">generating...</span>
+          <span class="line ai">→ Hero.tsx · 142 lines</span>
+          <span class="line ai">→ Hero.module.scss · 64 lines</span>
+          <span class="line ai">→ tokens.match(brand)<span class="cursor"></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-list">
+      <div class="proj reveal">
+        <div class="idx">01</div>
+        <div class="name">Watch marketplace &amp; CRM<em>Marketplace · contenance GmbH · 2024</em></div>
+        <div class="desc">A headless marketplace where watch retailers and collectors buy, sell and connect, built in Next.js and shipped as an installable PWA. Alongside it, an internal CRM for managing clients and investors.</div>
+        <div class="tech"><span>Next.js</span><span>Headless commerce</span><span>Marketplace</span><span>PWA</span><span>CRM</span></div>
+      </div>
+      <a class="proj reveal d1" href="/work/bookmarks.html">
+        <div class="idx">02</div>
+        <div class="name">Bookmarks<em>Full-stack web app · Case study</em></div>
+        <div class="desc">Bookmarks, notes and a habit tracker in one Next.js 16 + Supabase app, with a Chrome extension for saving from anywhere. Postgres with row-level security, 15 API routes, installable as a PWA.</div>
+        <div class="tech"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Supabase</span><span>Zustand</span><span>PWA</span><span>Chrome extension</span></div>
+        <div class="arrow-link">→</div>
+      </a>
+    </div>
   </div>
-  <noscript>
-    <ul style="list-style:none;padding:0;margin:0;">
-      <li><a href="https://thegelbottle.com/">The GelBottle — BigCommerce, Bloomreach, multi-channel beauty (UK)</a></li>
-      <li><a href="https://www.myfaba.it/">Faba SRL — Custom React checkout, BigCommerce multi-store (IT)</a></li>
-      <li><a href="https://jolieprofumerie.com/">Jolie Profumerie — Custom React/TS checkout, luxury fragrance (IT)</a></li>
-      <li><a href="https://morphparfum.com/">Morph Parfum — Widget-led BigCommerce storefront, fragrance (IT)</a></li>
-      <li><a href="https://en.missbikini.it/">Miss Bikini — Stencil storefront, swimwear (IT)</a></li>
-      <li><a href="https://en.johnnylambs.com/">Johnny Lambs — Urban footwear BigCommerce theme (IT)</a></li>
-      <li><a href="https://cambiobike.it/">CambioBike — Cycling accessories, filterable PLPs (IT)</a></li>
-      <li><a href="https://feelthefashion.it/">Feel the Fashion — Apparel storefront (IT)</a></li>
-      <li><a href="https://teamsdeliverysrl.it">Teams Delivery — Italian furniture storefront (IT)</a></li>
-    </ul>
-  </noscript>
+  <div class="proj-group">
+    <div class="mono">Client work</div>
+    <h3 class="proj-intro reveal">Stores I've <em>helped get to the checkout.</em></h3>
+    <div class="proj-list">
+      <a class="proj reveal" href="https://thegelbottle.com/" target="_blank" rel="noopener">
+        <div class="idx">01</div>
+        <div class="name">The GelBottle<em>Multi-channel beauty · UK</em></div>
+        <div class="desc">400+ pigmented nail colours sold across multiple BC channels. Stencil theme, Bloomreach search, third-party integrations.</div>
+        <div class="tech"><span>Stencil</span><span>SCSS</span><span>React</span><span>Bloomreach</span><span>Multi-channel</span></div>
+        <div class="arrow-link">→</div>
+      </a>
+      <a class="proj reveal d1" href="https://www.myfaba.it/" target="_blank" rel="noopener">
+        <div class="idx">02</div>
+        <div class="name">Faba SRL<em>Audio storytelling · IT</em></div>
+        <div class="desc">The storytelling speaker for kids. Custom React checkout, multi-store project, deep Stencil customization.</div>
+        <div class="tech"><span>Stencil</span><span>React</span><span>Custom checkout</span><span>Multi-store</span></div>
+        <div class="arrow-link">→</div>
+      </a>
+      <a class="proj reveal" href="https://jolieprofumerie.com/" target="_blank" rel="noopener">
+        <div class="idx">03</div>
+        <div class="name">Jolie Profumerie<em>Luxury fragrance · IT</em></div>
+        <div class="desc">One of the best builds I've shipped. Custom React/TS checkout, deep BC theming, considered UX from PDP to receipt.</div>
+        <div class="tech"><span>Stencil</span><span>React</span><span>TypeScript</span><span>Custom checkout</span></div>
+        <div class="arrow-link">→</div>
+      </a>
+      <a class="proj reveal d1" href="https://morphparfum.com/" target="_blank" rel="noopener">
+        <div class="idx">04</div>
+        <div class="name">Morph Parfum<em>Fragrance · IT</em></div>
+        <div class="desc">Wonderful World of Morph — widget-led storefront, expressive PLP and editorial product pages.</div>
+        <div class="tech"><span>Stencil</span><span>SCSS</span><span>Widgets</span><span>Handlebars</span></div>
+        <div class="arrow-link">→</div>
+      </a>
+      <a class="proj reveal" href="https://en.missbikini.it/" target="_blank" rel="noopener">
+        <div class="idx">05</div>
+        <div class="name">Miss Bikini<em>Swim & beachwear · IT</em></div>
+        <div class="desc">Fashion-forward swimwear storefront with rich PLP filtering and editorial seasonal layouts.</div>
+        <div class="tech"><span>Stencil</span><span>React</span><span>SCSS</span><span>Handlebars</span></div>
+        <div class="arrow-link">→</div>
+      </a>
+      <a class="proj reveal d1" href="https://en.johnnylambs.com/" target="_blank" rel="noopener">
+        <div class="idx">06</div>
+        <div class="name">Johnny Lambs<em>Urban footwear · IT</em></div>
+        <div class="desc">Contemporary urban footwear. Theme build with product configurator vibes and bold typography.</div>
+        <div class="tech"><span>Stencil</span><span>React</span><span>SCSS</span><span>Handlebars</span></div>
+        <div class="arrow-link">→</div>
+      </a>
+      <a class="proj reveal" href="https://cambiobike.it/" target="_blank" rel="noopener">
+        <div class="idx">07</div>
+        <div class="name">CambioBike<em>Cycling · IT</em></div>
+        <div class="desc">Bicycles and accessories with deep category trees and a heavy emphasis on filterable PLPs.</div>
+        <div class="tech"><span>Stencil</span><span>React</span><span>SCSS</span><span>Handlebars</span></div>
+        <div class="arrow-link">→</div>
+      </a>
+      <a class="proj reveal d1" href="https://feelthefashion.it/" target="_blank" rel="noopener">
+        <div class="idx">08</div>
+        <div class="name">Feel the Fashion<em>Apparel · IT</em></div>
+        <div class="desc">Trendy fashion storefront with seasonal drops and an editorial product browse.</div>
+        <div class="tech"><span>Stencil</span><span>React</span><span>SCSS</span><span>Handlebars</span></div>
+        <div class="arrow-link">→</div>
+      </a>
+      <a class="proj reveal" href="https://teamsdeliverysrl.it" target="_blank" rel="noopener">
+        <div class="idx">09</div>
+        <div class="name">Teams Delivery<em>Italian furniture · IT</em></div>
+        <div class="desc">Alemaco's crafted furniture brought online. Storefront focused on photography and material detail.</div>
+        <div class="tech"><span>Stencil</span><span>React</span><span>SCSS</span><span>Handlebars</span></div>
+        <div class="arrow-link">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-head">
+    <div class="num">03 / experience</div>
+    <h2 class="reveal">A trail of <em>tickets, sprints,</em> and shipping days.</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-row reveal">
+      <div class="when">Feb 2025 — Now</div>
+      <div class="role">Senior Frontend Engineer<br/><em>Freelance</em></div>
+      <div class="where">BigCommerce and frontend work for e-commerce agencies, including Exposure, a UK BigCommerce specialist: Stencil themes, React components, Bloomreach search integrations, third-party APIs, and code review across client projects.</div>
+      <div class="loc">Remote</div>
+    </div>
+
+    <div class="exp-row reveal d1">
+      <div class="when">Aug 2024 — Jan 2025</div>
+      <div class="role">BigCommerce Developer<br/><em>Elogic Commerce</em></div>
+      <div class="where">Stencil theme development and storefront features for the agency's BigCommerce clients.</div>
+      <div class="loc">Remote</div>
+    </div>
+
+    <div class="exp-row reveal d2">
+      <div class="when">Jan 2024 — Sep 2024</div>
+      <div class="role">Next.js Developer<br/><em>contenance GmbH</em></div>
+      <div class="where">Built a headless watch marketplace connecting retailers and collectors, shipped as a PWA, plus an internal CRM for managing clients and investors.</div>
+      <div class="loc">Tirana · AL</div>
+    </div>
+
+    <div class="exp-row reveal d3">
+      <div class="when">Jan 2022 — May 2024</div>
+      <div class="role">Frontend Developer → Team Lead<br/><em>Eurostep Commerce</em></div>
+      <div class="where">BigCommerce storefronts, custom React/TypeScript checkouts and multi-store integrations. Promoted to Team Lead: architecture, sprint planning, code review, mentoring, CI/CD and client liaison.</div>
+      <div class="loc">Tirana · AL</div>
+    </div>
+
+    <div class="exp-row reveal d4">
+      <div class="when">Jul 2021 — Feb 2022</div>
+      <div class="role">Frontend Developer<br/><em>Arkevo Group</em></div>
+      <div class="where">Built a CRM in React and Redux.</div>
+      <div class="loc">Tirana · AL</div>
+    </div>
+
+    <div class="exp-row reveal d4">
+      <div class="when">Dec 2020 — Aug 2021</div>
+      <div class="role">Full Stack Developer<br/><em>Info Web24 · Contract</em></div>
+      <div class="where">My first production code: full-stack web projects across frontend and backend, working with Firebase, MongoDB and MySQL.</div>
+      <div class="loc">Tirana · AL</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SIDE PROJECTS -->
+<section id="side-projects">
+  <div class="sec-head">
+    <div class="num">04 / side projects</div>
+    <h2 class="reveal">Things I build <em>when nobody's paying.</em></h2>
+  </div>
+  <div class="proj-list">
+    <a class="proj reveal" href="/work/tessera.html">
+      <div class="idx">01</div>
+      <div class="name">Tessera<em>BigCommerce design system · Case study</em></div>
+      <div class="desc">A design-token system built into BigCommerce's Cornerstone theme: merchant-editable tokens, utility classes and component primitives, compiled to its own stylesheet.</div>
+      <div class="tech"><span>Stencil</span><span>Handlebars</span><span>SCSS</span><span>Design tokens</span></div>
+      <div class="arrow-link">→</div>
+    </a>
+    <a class="proj reveal d1" href="/work/typing-trainer.html">
+      <div class="idx">02</div>
+      <div class="name">Code Typing Trainer<em>VS Code extension · Case study</em></div>
+      <div class="desc">Retype a file over ghost text so you actually learn the code you, or an AI, wrote. Live WPM and accuracy, a recall mode, and a dashboard of your most-missed characters.</div>
+      <div class="tech"><span>TypeScript</span><span>VS Code API</span><span>Webview</span><span>node:test</span></div>
+      <div class="arrow-link">→</div>
+    </a>
+    <a class="proj reveal" href="https://github.com/LucianoBicaku2307200/pdf-splitter-nextjs" target="_blank" rel="noopener">
+      <div class="idx">03</div>
+      <div class="name">PDF Splitter<em>Browser tool · Open source</em></div>
+      <div class="desc">Split and merge PDFs with page thumbnails and multi-select. Everything runs in the browser, so files never leave your device.</div>
+      <div class="tech"><span>Next.js 15</span><span>React 19</span><span>TypeScript</span><span>pdf.js</span><span>pdf-lib</span></div>
+      <div class="arrow-link">→</div>
+    </a>
+  </div>
 </section>
 
 <!-- SKILLS -->
@@ -862,41 +968,70 @@
       <h4>Frontend</h4>
       <ul>
         <li>React <span class="dim">19</span></li>
-        <li>Next.js <span class="dim">15</span></li>
+        <li>Next.js <span class="dim">(App Router)</span></li>
         <li>TypeScript</li>
-        <li>SCSS / Tailwind</li>
-        <li>Handlebars</li>
+        <li>Tailwind / SCSS</li>
+        <li>PWA</li>
+        <li>Performance &amp; a11y</li>
       </ul>
     </div>
     <div class="group reveal d1">
-      <h4>Commerce</h4>
+      <h4>Backend &amp; data</h4>
       <ul>
-        <li>BigCommerce <span class="dim">stencil</span></li>
-        <li>Shopify <span class="dim">liquid / hydrogen</span></li>
-        <li>Storefront API</li>
-        <li>Custom Checkout</li>
-        <li>Headless arch.</li>
+        <li>Node.js</li>
+        <li>REST / GraphQL APIs</li>
+        <li>Postgres / Supabase</li>
+        <li>Firebase</li>
+        <li>MongoDB / MySQL</li>
       </ul>
     </div>
     <div class="group reveal d2">
-      <h4>AI &amp; tooling</h4>
+      <h4>AI</h4>
       <ul>
         <li>Anthropic API</li>
         <li>Vercel AI SDK</li>
         <li>Prompt design</li>
-        <li>Node.js</li>
-        <li>Postgres</li>
+        <li>Claude Code / Cursor</li>
       </ul>
     </div>
     <div class="group reveal d3">
-      <h4>Integrations</h4>
+      <h4>Commerce</h4>
       <ul>
-        <li>Bloomreach</li>
-        <li>Klaviyo</li>
-        <li>Algolia</li>
-        <li>GA4 / GTM</li>
-        <li>Stripe</li>
+        <li>BigCommerce <span class="dim">Stencil</span></li>
+        <li>Shopify <span class="dim">Liquid / Hydrogen</span></li>
+        <li>Headless storefronts</li>
+        <li>Custom checkout</li>
+        <li>Handlebars</li>
       </ul>
+    </div>
+    <div class="group reveal d4">
+      <h4>Integrations &amp; delivery</h4>
+      <ul>
+        <li>Stripe</li>
+        <li>Bloomreach / Algolia</li>
+        <li>Klaviyo</li>
+        <li>GA4 / GTM</li>
+        <li>CI/CD</li>
+        <li>Vercel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sec-head">
+    <div class="num">06 / certifications</div>
+    <h2 class="reveal">Always <em>learning,</em> certificates to prove it.</h2>
+  </div>
+  <div class="cert-slider reveal">
+    <div class="cert-track" id="certTrack"></div>
+    <div class="cert-ctrl">
+      <div class="mono" id="certCount"></div>
+      <div class="cert-btns">
+        <button class="cert-btn" id="certPrev" aria-label="Previous certification">←</button>
+        <button class="cert-btn" id="certNext" aria-label="Next certification">→</button>
+      </div>
     </div>
   </div>
 </section>
@@ -920,11 +1055,15 @@
       </div>
       <div>
         <div class="k">Availability</div>
-        <div class="v">Senior · Lead · Contract</div>
+        <div class="v">Senior · Lead · Full-time or contract</div>
       </div>
       <div>
         <div class="k">LinkedIn</div>
         <div class="v"><a href="https://www.linkedin.com/in/luciano-bicaku-0403871a0/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+      <div>
+        <div class="k">GitHub</div>
+        <div class="v"><a href="https://github.com/LucianoBicaku2307200" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
       <div>
         <div class="k">Resume</div>
@@ -936,58 +1075,10 @@
 
 <footer>
   <div>© 2026 · Luciano Bicaku · Tirana → World</div>
-  <div>Designed &amp; built with patience and too much coffee.</div>
+  <div>Designed &amp; built with patience and too much coffee. <a href="https://github.com/LucianoBicaku2307200/portfolio-new" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
 </footer>
 
 <script>
-  // ---------- PROJECTS DATA ----------
-  const PROJECTS = [
-    { id:1, title:"The GelBottle", sub:"Multi-channel beauty · UK",
-      desc:"400+ pigmented nail colours sold across multiple BC channels. Stencil theme, Bloomreach search, third-party integrations.",
-      tech:["Stencil","SCSS","React","Bloomreach","Multi-channel"], url:"https://thegelbottle.com/" },
-    { id:2, title:"Faba SRL", sub:"Audio storytelling · IT",
-      desc:"The storytelling speaker for kids. Custom React checkout, multi-store project, deep Stencil customization.",
-      tech:["Stencil","React","Custom checkout","Multi-store"], url:"https://www.myfaba.it/" },
-    { id:3, title:"Jolie Profumerie", sub:"Luxury fragrance · IT",
-      desc:"One of the best builds I've shipped. Custom React/TS checkout, deep BC theming, considered UX from PDP to receipt.",
-      tech:["Stencil","React","TypeScript","Custom checkout"], url:"https://jolieprofumerie.com/" },
-    { id:4, title:"Morph Parfum", sub:"Fragrance · IT",
-      desc:"Wonderful World of Morph — widget-led storefront, expressive PLP and editorial product pages.",
-      tech:["Stencil","SCSS","Widgets","Handlebars"], url:"https://morphparfum.com/" },
-    { id:5, title:"Miss Bikini", sub:"Swim & beachwear · IT",
-      desc:"Fashion-forward swimwear storefront with rich PLP filtering and editorial seasonal layouts.",
-      tech:["Stencil","React","SCSS","Handlebars"], url:"https://en.missbikini.it/" },
-    { id:6, title:"Johnny Lambs", sub:"Urban footwear · IT",
-      desc:"Contemporary urban footwear. Theme build with product configurator vibes and bold typography.",
-      tech:["Stencil","React","SCSS","Handlebars"], url:"https://en.johnnylambs.com/" },
-    { id:7, title:"CambioBike", sub:"Cycling · IT",
-      desc:"Bicycles and accessories with deep category trees and a heavy emphasis on filterable PLPs.",
-      tech:["Stencil","React","SCSS","Handlebars"], url:"https://cambiobike.it/" },
-    { id:8, title:"Feel the Fashion", sub:"Apparel · IT",
-      desc:"Trendy fashion storefront with seasonal drops and an editorial product browse.",
-      tech:["Stencil","React","SCSS","Handlebars"], url:"https://feelthefashion.it/" },
-    { id:9, title:"Teams Delivery", sub:"Italian furniture · IT",
-      desc:"Alemaco's crafted furniture brought online. Storefront focused on photography and material detail.",
-      tech:["Stencil","React","SCSS","Handlebars"], url:"https://teamsdeliverysrl.it" },
-  ];
-
-  // ---------- RENDER PROJECTS ----------
-  const list = document.getElementById('projList');
-  PROJECTS.forEach((p, i) => {
-    const a = document.createElement('a');
-    a.className = 'proj reveal';
-    if (i % 2) a.classList.add('d1');
-    a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = `
-      <div class="idx">${String(i+1).padStart(2,'0')}</div>
-      <div class="name">${p.title}<em>${p.sub}</em></div>
-      <div class="desc">${p.desc}</div>
-      <div class="tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
-      <div class="arrow-link">→</div>
-    `;
-    list.appendChild(a);
-  });
-
   // ---------- CERTIFICATIONS ----------
   const CERTS = [
     { file:"react-typescript-v3", title:"React and TypeScript, v3", meta:"Jul 20, 2026 · 4h 22m" },
@@ -1072,6 +1163,11 @@
     "theme": "light"
   }/*EDITMODE-END*/;
   let state = { ...TWEAK_DEFAULTS };
+  const THEME_KEY = 'theme';
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') state.theme = saved;
+  } catch(e) {}
   const root = document.documentElement;
   const sunIcon = document.getElementById('sunIcon');
   const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
@@ -1080,6 +1176,7 @@
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
     sunIcon.innerHTML = t === 'dark' ? moonSVG : sunSVG;
+    try { localStorage.setItem(THEME_KEY, t); } catch(e) {}
   }
   applyTheme(state.theme);
 

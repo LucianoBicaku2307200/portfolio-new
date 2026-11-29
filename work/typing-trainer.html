@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Code Typing Trainer — Case study · Luciano Bicaku</title>
+<meta name="description" content="A VS Code extension that has you retype a file over ghost text, so you understand code you, or an AI, generated." />
+<meta name="author" content="Luciano Bicaku" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://luciano-bicaku.vercel.app/work/typing-trainer.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://luciano-bicaku.vercel.app/work/typing-trainer.html" />
+<meta property="og:title" content="Code Typing Trainer — Case study · Luciano Bicaku" />
+<meta property="og:description" content="A VS Code extension that has you retype a file over ghost text, so you understand code you, or an AI, generated." />
+<meta property="og:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Code Typing Trainer — Case study · Luciano Bicaku" />
+<meta name="twitter:description" content="A VS Code extension that has you retype a file over ghost text, so you understand code you, or an AI, generated." />
+<meta name="twitter:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
+
+<!-- JSON-LD structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Code Typing Trainer",
+  "description": "A VS Code extension that has you retype a file over ghost text, so you understand code you, or an AI, generated.",
+  "url": "https://luciano-bicaku.vercel.app/work/typing-trainer.html",
+  "author": {
+    "@type": "Person",
+    "name": "Luciano Bicaku",
+    "url": "https://luciano-bicaku.vercel.app/"
+  },
+  "codeRepository": "https://github.com/LucianoBicaku2307200/vscode-typing-extension"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/case-study.css" />
+<script>
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  } catch(e) {}
+</script>
+</head>
+<body>
+
+<nav class="top">
+  <div class="inner">
+    <a class="brand" href="/">
+      <span class="mark">Luciano <em>Bicaku</em></span>
+    </a>
+    <div class="links">
+      <a href="/#projects">← Back to work</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sunIcon">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="mono">case study</div>
+  <h1>Code Typing Trainer: <em>learn the code</em> AI writes for you.</h1>
+  <p class="lede">A VS Code extension that has you retype a file over ghost text, so you understand code you, or an AI, generated.</p>
+  <div class="case-meta">
+    <div>
+      <div class="k">Role</div>
+      <div class="v">Solo developer</div>
+    </div>
+    <div>
+      <div class="k">Timeline</div>
+      <div class="v">Oct 2026</div>
+    </div>
+    <div>
+      <div class="k">Stack</div>
+      <div class="v">TypeScript · VS Code Extension API · Webview · esbuild · node:test</div>
+    </div>
+    <div>
+      <div class="k">Links</div>
+      <div class="v">
+          <a href="https://github.com/LucianoBicaku2307200/vscode-typing-extension" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="case-body">
+      <section>
+        <h2>The problem</h2>
+        <p>AI tools write a lot of code now. That's fast, but it's easy to ship a file without really knowing what's in it. Typing code out yourself is an old, reliable way to learn it, but typing-practice sites use random text, not your project.</p>
+      </section>
+
+      <section>
+        <h2>What I built</h2>
+        <ul>
+          <li>Start a session, pick a file from your project, and it appears as faded ghost text behind your cursor.</li>
+          <li>Type over it. The first wrong character turns red, and the session ends when your text matches the file exactly.</li>
+          <li>The status bar shows live WPM, accuracy and progress.</li>
+          <li>Recall mode hides the ghost text so you type from memory, and Peek (<code>Ctrl+Alt+P</code>) shows it for 1.5 seconds.</li>
+          <li>A dashboard shows your run history, your WPM and accuracy trend, and your most-missed characters. Results are saved per file.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <p>It runs in a real VS Code editor, not a fake text box, so your shortcuts, bracket auto-close and auto-indent all still work. The ghost text is drawn with editor decorations and refreshed on every document change. A small matcher compares what you've typed with the target file and reports the first mismatch. The file picker uses <code>git ls-files</code> to skip ignored files, and falls back to a search that skips <code>node_modules</code>, <code>.git</code> and build folders. Run history lives in VS Code's <code>globalState</code>, and the dashboard is a webview.</p>
+      </section>
+
+      <section>
+        <h2>Decisions worth talking about</h2>
+        <ul>
+          <li><strong>The real editor over a custom input.</strong> Your muscle memory stays real. The cost is handling what the editor inserts on its own, so the session uses the file's detected indentation (tabs or spaces, and the size), and Enter and Tab produce exactly what the file expects.</li>
+          <li><strong>Assists off, then safely back on.</strong> Suggestions, inline suggestions, parameter hints and tab completion would cover the ghost text, so they're turned off for the session. Your settings are backed up first and restored when the session ends, or the next time VS Code starts if it closed mid-session.</li>
+          <li><strong>WPM from text changes.</strong> VS Code doesn't expose raw keystrokes, so speed is calculated from document changes, and pauses longer than five seconds (configurable) don't count.</li>
+          <li><strong>Tested core logic.</strong> The matcher, indentation detection and stats are covered by 14 unit tests with <code>node:test</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What I'd do next</h2>
+        <ul>
+          <li>Publish it to the VS Code Marketplace.</li>
+        </ul>
+      </section>
+</main>
+
+<div class="case-end">
+  <a class="next" href="/work/bookmarks.html">Next case study →</a>
+  <p class="talk">Want to talk about this? <a href="mailto:luciano.bicaku2307@gmail.com">luciano.bicaku2307@gmail.com</a></p>
+</div>
+
+<footer>
+  <div>© 2026 · Luciano Bicaku · Tirana → World</div>
+  <div>Designed &amp; built with patience and too much coffee. <a href="https://github.com/LucianoBicaku2307200/portfolio-new" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const sunIcon = document.getElementById('sunIcon');
+  const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  const sunSVG  = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  let theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    sunIcon.innerHTML = t === 'dark' ? moonSVG : sunSVG;
+    try { localStorage.setItem('theme', t); } catch(e) {}
+  }
+  applyTheme(theme);
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+  });
+</script>
+</body>
+</html>
