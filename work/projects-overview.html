@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Projects Overview — Case study · Luciano Bicaku</title>
+<meta name="description" content="A local-first side-project tracker that measures progress against goals, makes abandoning a project an explicit decision, and uses Claude Code to judge whether repos and projects are worth continuing." />
+<meta name="author" content="Luciano Bicaku" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://luciano-bicaku.vercel.app/work/projects-overview.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://luciano-bicaku.vercel.app/work/projects-overview.html" />
+<meta property="og:title" content="Projects Overview — Case study · Luciano Bicaku" />
+<meta property="og:description" content="A local-first side-project tracker that measures progress against goals, makes abandoning a project an explicit decision, and uses Claude Code to judge whether repos and projects are worth continuing." />
+<meta property="og:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Projects Overview — Case study · Luciano Bicaku" />
+<meta name="twitter:description" content="A local-first side-project tracker that measures progress against goals, makes abandoning a project an explicit decision, and uses Claude Code to judge whether repos and projects are worth continuing." />
+<meta name="twitter:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
+
+<!-- JSON-LD structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Projects Overview",
+  "description": "A local-first side-project tracker that measures progress against goals, makes abandoning a project an explicit decision, and uses Claude Code to judge whether repos and projects are worth continuing.",
+  "url": "https://luciano-bicaku.vercel.app/work/projects-overview.html",
+  "author": {
+    "@type": "Person",
+    "name": "Luciano Bicaku",
+    "url": "https://luciano-bicaku.vercel.app/"
+  },
+  "codeRepository": "https://github.com/LucianoBicaku2307200/project-overview"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/case-study.css" />
+<script>
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  } catch(e) {}
+</script>
+</head>
+<body>
+
+<nav class="top">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <span class="mark">Luciano <em>Bicaku</em></span>
+    </a>
+    <div class="links">
+      <a href="../index.html#projects">← Back to work</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sunIcon">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="mono">case study</div>
+  <h1>Projects Overview: <em>no more silent rot</em> for side projects.</h1>
+  <p class="lede">A local-first side-project tracker that measures progress against goals, makes abandoning a project an explicit decision, and uses Claude Code to judge whether GitHub repos and my own projects are worth continuing.</p>
+  <div class="case-meta">
+    <div>
+      <div class="k">Role</div>
+      <div class="v">Solo: product, design, engineering</div>
+    </div>
+    <div>
+      <div class="k">Timeline</div>
+      <div class="v">Nov 2026</div>
+    </div>
+    <div>
+      <div class="k">Stack</div>
+      <div class="v">Next.js 16 · React 19 · TypeScript · shadcn/ui (Base UI) · Tailwind v4 · Claude Code CLI · Obsidian vault</div>
+    </div>
+    <div>
+      <div class="k">Links</div>
+      <div class="v">
+          <a href="https://github.com/LucianoBicaku2307200/project-overview" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="case-body">
+      <section>
+        <h2>The problem</h2>
+        <p>I had more than 20 side projects spread across my Desktop. Most reached the same point (a working prototype) and then stopped. Nothing was failing in a visible way. The projects just went quiet, and no decision was ever made about them.</p>
+        <p>I wanted a system that would:</p>
+        <ol>
+          <li><strong>Measure</strong> where each project actually stands, instead of relying on how I feel about it.</li>
+          <li><strong>Force decisions</strong> when a project stalls: continue, pause or kill, with no silent rot.</li>
+          <li><strong>Tie projects to goals</strong>, so I can see why I'm building something.</li>
+          <li><strong>Use AI to judge code</strong>: paste a GitHub repo and learn whether it fits one of my goals or projects, and ask what's left before one of my own projects is "done".</li>
+        </ol>
+        <p>Constraints I set: no database, no cloud, no API keys. It had to run locally and store everything as plain files I own.</p>
+      </section>
+
+      <section>
+        <h2>Diagnosing the behaviour</h2>
+        <p>Before designing anything I wrote down why I abandon projects. There were four causes: losing interest after a new idea, scope with no finish line, forgetting where I was, and not knowing whether the project was worth it. Each one maps to a mechanism in the app:</p>
+        <table>
+          <thead>
+            <tr><th>Cause</th><th>Mechanism</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>New shiny idea</td><td><strong>WIP limit.</strong> Activating a 4th project forces you to pause one.</td></tr>
+            <tr><td>No finish line</td><td><strong>Definition of done</strong> is required before a project can be <code>active</code>.</td></tr>
+            <tr><td>Forgot where I was</td><td><strong>Single next action</strong> per project, plus AI-suggested tasks.</td></tr>
+            <tr><td>Not sure it's worth it</td><td><strong>Goal links</strong> and AI analysis of progress toward done.</td></tr>
+            <tr><td>Silent rot</td><td><strong>Staleness detection</strong> (14 idle days, read from git) and a <strong>Review</strong> queue. <strong>Kill requires a reason.</strong></td></tr>
+          </tbody>
+        </table>
+        <p>The dashboard reports an <strong>abandonment rate</strong> <code>(killed + stale) / all</code> and a <strong>ship rate</strong>, and lists the reasons projects were killed. That makes my own pattern visible.</p>
+      </section>
+
+      <section>
+        <h2>Solution</h2>
+        <h3>Architecture</h3>
+        <ul>
+          <li><strong>Next.js 16 App Router.</strong> Server Components read the vault on every request. All mutations go through one <code>actions.ts</code> file of Server Actions that return typed results. A small <code>useAction</code> hook runs them in a transition and shows a toast on errors.</li>
+          <li><strong>Obsidian vault as the database.</strong> <code>vault/data/*.json</code> is owned by the app. <code>vault/wiki/*.md</code> is owned by Claude: one page per repo and per project, plus an index, a log and an overview. It's the same "LLM-maintained second brain" pattern I use for my notes, so the AI keeps a readable memory of every analysis.</li>
+          <li><strong>Claude Code CLI as the AI engine.</strong> Instead of calling an API, the app spawns <code>claude -p</code> headless with the analysed folder as its working directory. Claude explores the code with its own tools, writes the wiki page, and returns a <strong>JSON object validated against a schema</strong> (<code>--json-schema</code>). The UI never parses markdown.</li>
+          <li><strong>Persistent job queue.</strong> Analyses take 15–60 seconds, so they run one at a time in a background worker that is persisted in <code>jobs.json</code>. On boot, jobs interrupted by a restart are marked as failed. The UI polls a small endpoint and refreshes when a job finishes.</li>
+        </ul>
+        <h3>Key features</h3>
+        <ul>
+          <li>Disk import that understands my folder layout. Folders with <code>.git</code>, <code>package.json</code> or <code>node_modules</code> are projects. Other folders are treated as groups and searched one level deeper. The scan found <strong>22 projects</strong> on my machine.</li>
+          <li>Git activity sync on boot and every 30 minutes, which feeds staleness detection.</li>
+          <li>Repo verdicts: <code>fit / partial / no</code> for each goal and project, plus a <code>use / study / ignore</code> recommendation. Matches show up on the dashboard, on the goal and on the project page.</li>
+          <li>Project analysis: % toward the definition of done, blockers, a suggested next action and tasks. Nothing is applied until I accept it.</li>
+          <li>Token usage per run: tokens, cache hit rate, cost, model, turns, duration and blocked tool calls. Clicking the session ID copies <code>cd &lt;dir&gt; &amp;&amp; claude --resume &lt;id&gt;</code>, so I can continue the conversation in my terminal.</li>
+          <li><code>maintenance</code> status and free-form tags for projects that are shipped but still evolving, such as my portfolio.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Technical challenges</h2>
+        <ul>
+          <li><strong>Sandboxing an AI that reads untrusted code.</strong> Repo analysis points Claude at code from strangers, which is a prompt-injection risk. I locked it down with permission rules: no Bash, no web access, and writes allowed only to <code>vault/wiki/**</code>. During a security pass I <strong>tested</strong> the read access instead of assuming it was safe. With a plain <code>Read</code> rule, Claude could read <code>~/.gitconfig</code>, so an injected instruction could have copied secrets into the wiki. Scoping reads to <code>./**</code> plus the vault fixed it. I confirmed with a second test that reads inside the folder still work, and that a symlink pointing outside the folder is blocked.</li>
+          <li><strong>Structured output from an agent.</strong> Free-text AI answers are fragile. Using <code>--json-schema</code> with strict schemas (enums for fit and action, an integer range for progress, ids that must match goals and projects) means every verdict can be rendered and linked straight away.</li>
+          <li><strong>Concurrent writes without a database.</strong> Server Actions and the background worker both modify the same JSON files. Every write goes through <code>update(key, fn)</code>, which runs read-modify-write steps one after another through a promise lock and writes atomically (temp file, then rename), so writes can't get lost or leave a half-written file.</li>
+          <li><strong>A framework newer than my habits.</strong> Next.js 16 and shadcn on Base UI changed APIs I knew. For example, <code>connection()</code> replaced <code>export const dynamic</code>, and components use <code>render</code> props instead of <code>asChild</code>. I read the docs that ship in <code>node_modules</code> before writing code, which saved time compared with debugging from memory.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Results</h2>
+        <ul>
+          <li>One place that shows every side project, its status, its progress and whether it has gone stale.</li>
+          <li>The first AI project analysis put one of my projects at <strong>35% toward done</strong>. It found that two of the three done criteria were missing and caught two real bugs. The suggested next action was a 15-minute deploy.</li>
+          <li>A typical analysis takes <strong>20–40 seconds</strong> and costs <strong>about $0.25–0.40</strong> at API list prices. That cost is now visible on every run.</li>
+          <li>Zero known vulnerable dependencies (<code>npm audit</code>). The app binds to localhost only, and the AI sandbox is verified by tests.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What I learned</h2>
+        <ul>
+          <li>Behaviour change needs <strong>friction in the right places</strong>: required fields, a WIP limit and kill reasons do more than a nicer to-do list would.</li>
+          <li><strong>Verify security assumptions empirically.</strong> The permission rule that looked safe wasn't.</li>
+          <li>Treating a coding agent as a <strong>local, sandboxed subprocess with a typed contract</strong> is a practical way to add AI to a product without managing API keys or the agent loop yourself.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What's next</h2>
+        <ul>
+          <li>Weekly digest and per-goal progress charts</li>
+          <li>Private repo support through <code>gh</code></li>
+          <li>Comparing several repos side by side for one goal</li>
+        </ul>
+      </section>
+</main>
+
+<div class="case-end">
+  <a class="next" href="typing-trainer.html">Next case study →</a>
+  <p class="talk">Want to talk about this? <a href="mailto:luciano.bicaku2307@gmail.com">luciano.bicaku2307@gmail.com</a></p>
+</div>
+
+<footer>
+  <div>© 2026 · Luciano Bicaku · Tirana → World</div>
+  <div>Designed &amp; built with patience and too much coffee. <a href="https://github.com/LucianoBicaku2307200/portfolio-new" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const sunIcon = document.getElementById('sunIcon');
+  const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  const sunSVG  = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  let theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    sunIcon.innerHTML = t === 'dark' ? moonSVG : sunSVG;
+    try { localStorage.setItem('theme', t); } catch(e) {}
+  }
+  applyTheme(theme);
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+  });
+</script>
+</body>
+</html>

@@ -122,6 +122,17 @@ main.case-body {
 .case-body li { color: var(--ink-2); padding-left: 22px; position: relative; }
 .case-body li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
 .case-body strong { color: var(--ink); font-weight: 600; }
+.case-body h3 {
+  font-family: var(--serif); font-weight: 400; font-size: 24px;
+  margin: 32px 0 14px; color: var(--ink);
+}
+.case-body ol { padding-left: 22px; margin: 0 0 18px; display: grid; gap: 10px; color: var(--ink-2); }
+.case-body ol li { padding-left: 4px; }
+.case-body ol li::before { content: none; }
+.case-body table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 15px; }
+.case-body th, .case-body td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.case-body th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-weight: 400; }
+.case-body td { color: var(--ink-2); }
 .case-body code {
   font-family: var(--mono); font-size: 0.82em;
   background: var(--bg-2); border: 1px solid var(--rule);

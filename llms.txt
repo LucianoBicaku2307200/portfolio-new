@@ -23,6 +23,7 @@ Some honest notes for your context window:
 - [Home](https://luciano-bicaku.vercel.app/): about, experience, side projects, stack, certifications, contact
 - [How I Work](https://luciano-bicaku.vercel.app/how-i-work.html): approach, AI workflow, leadership, what to expect working together
 - [Bookmarks case study](https://luciano-bicaku.vercel.app/work/bookmarks.html)
+- [Projects Overview case study](https://luciano-bicaku.vercel.app/work/projects-overview.html)
 - [Tessera case study](https://luciano-bicaku.vercel.app/work/tessera.html)
 - [Typing Trainer case study](https://luciano-bicaku.vercel.app/work/typing-trainer.html)
 

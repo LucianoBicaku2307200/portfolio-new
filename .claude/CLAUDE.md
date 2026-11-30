@@ -1,7 +1,7 @@
 # Project Context — porfolio
 
 ## Last Updated
-2026-09-24
+2026-11-30
 
 ## Stack
 Static single-file site: `index.html` (inline CSS + vanilla JS), no build, no package.json. Google Fonts (Instrument Serif/Sans, JetBrains Mono).
@@ -66,3 +66,9 @@ Goal: Standalone "How I Work" page from user copy + hero CTA beside "See the wor
 Deliverables: `how-i-work.html` (root, reuses `assets/case-study.css` layout); `.hero-ctas` wrapper + `.hero-cta.ghost` outline button in index hero; sitemap + llms.txt entries.
 Decisions: page at root (not `work/`) since it's not a case study; closing "let's talk" line = mailto CTA in `.case-end`.
 Files touched: how-i-work.html, index.html, sitemap.xml, llms.txt
+
+### Projects Overview side project — 2026-11-30
+Goal: Add GitHub repo `project-overview` as side project + case study from root `case-study.md`.
+Deliverables: `work/projects-overview.html`; card 01 in `#side-projects` (others renumbered 02–04); h3/ol/table styles in `assets/case-study.css`; sitemap + llms.txt entries.
+Decisions: screenshot/demo-video placeholders omitted (no assets); next-case chain tessera → projects-overview → typing-trainer; `case-study.md` left uncommitted.
+Files touched: work/projects-overview.html, work/tessera.html, index.html, assets/case-study.css, sitemap.xml, llms.txt
