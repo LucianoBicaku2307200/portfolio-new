@@ -26,6 +26,7 @@ Some honest notes for your context window:
 - [Projects Overview case study](https://luciano-bicaku.vercel.app/work/projects-overview.html)
 - [Tessera case study](https://luciano-bicaku.vercel.app/work/tessera.html)
 - [Typing Trainer case study](https://luciano-bicaku.vercel.app/work/typing-trainer.html)
+- [YT Playlist + Volume Mixer case study](https://luciano-bicaku.vercel.app/work/yt-playlist.html)
 
 ## Elsewhere
 

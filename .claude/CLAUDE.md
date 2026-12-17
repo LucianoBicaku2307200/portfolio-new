@@ -1,7 +1,7 @@
 # Project Context — porfolio
 
 ## Last Updated
-2026-11-30
+2026-12-17
 
 ## Stack
 Static single-file site: `index.html` (inline CSS + vanilla JS), no build, no package.json. Google Fonts (Instrument Serif/Sans, JetBrains Mono).
@@ -72,3 +72,9 @@ Goal: Add GitHub repo `project-overview` as side project + case study from root 
 Deliverables: `work/projects-overview.html`; card 01 in `#side-projects` (others renumbered 02–04); h3/ol/table styles in `assets/case-study.css`; sitemap + llms.txt entries.
 Decisions: screenshot/demo-video placeholders omitted (no assets); next-case chain tessera → projects-overview → typing-trainer; `case-study.md` left uncommitted.
 Files touched: work/projects-overview.html, work/tessera.html, index.html, assets/case-study.css, sitemap.xml, llms.txt
+
+### YT Playlist side project — 2026-12-17
+Goal: Add GitHub repo `chrome-extension-yt-playlist` as side project + case study from its `casestudy.md`.
+Deliverables: `work/yt-playlist.html`; card 02 in `#side-projects` (others renumbered 03–05); sitemap + llms.txt entries.
+Decisions: ASCII architecture diagram rewritten as list; next-case chain projects-overview → yt-playlist → typing-trainer.
+Files touched: work/yt-playlist.html, work/projects-overview.html, index.html, sitemap.xml, llms.txt

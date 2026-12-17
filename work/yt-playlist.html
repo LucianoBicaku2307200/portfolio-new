@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>YT Playlist + Volume Mixer — Case study · Luciano Bicaku</title>
+<meta name="description" content="A Chrome extension that turns a pile of open YouTube tabs into a tagged local playlist, and gives each tab its own volume." />
+<meta name="author" content="Luciano Bicaku" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://luciano-bicaku.vercel.app/work/yt-playlist.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://luciano-bicaku.vercel.app/work/yt-playlist.html" />
+<meta property="og:title" content="YT Playlist + Volume Mixer — Case study · Luciano Bicaku" />
+<meta property="og:description" content="A Chrome extension that turns a pile of open YouTube tabs into a tagged local playlist, and gives each tab its own volume." />
+<meta property="og:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="YT Playlist + Volume Mixer — Case study · Luciano Bicaku" />
+<meta name="twitter:description" content="A Chrome extension that turns a pile of open YouTube tabs into a tagged local playlist, and gives each tab its own volume." />
+<meta name="twitter:image" content="https://luciano-bicaku.vercel.app/assets/luciano.jpg" />
+
+<!-- JSON-LD structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "YT Playlist + Volume Mixer",
+  "description": "A Chrome extension that turns a pile of open YouTube tabs into a tagged local playlist, and gives each tab its own volume.",
+  "url": "https://luciano-bicaku.vercel.app/work/yt-playlist.html",
+  "author": {
+    "@type": "Person",
+    "name": "Luciano Bicaku",
+    "url": "https://luciano-bicaku.vercel.app/"
+  },
+  "codeRepository": "https://github.com/LucianoBicaku2307200/chrome-extension-yt-playlist"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/case-study.css" />
+<script>
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  } catch(e) {}
+</script>
+</head>
+<body>
+
+<nav class="top">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <span class="mark">Luciano <em>Bicaku</em></span>
+    </a>
+    <div class="links">
+      <a href="../index.html#projects">← Back to work</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sunIcon">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="mono">case study</div>
+  <h1>YT Playlist: <em>close the tabs,</em> keep the videos.</h1>
+  <p class="lede">A Chrome extension that turns a pile of open YouTube tabs into a tagged local playlist, and gives each tab its own volume.</p>
+  <div class="case-meta">
+    <div>
+      <div class="k">Role</div>
+      <div class="v">Solo: product, design, engineering</div>
+    </div>
+    <div>
+      <div class="k">Timeline</div>
+      <div class="v">Dec 2026</div>
+    </div>
+    <div>
+      <div class="k">Stack</div>
+      <div class="v">Chrome Manifest V3 · WXT · React 19 · TypeScript · Vitest</div>
+    </div>
+    <div>
+      <div class="k">Links</div>
+      <div class="v">
+          <a href="https://github.com/LucianoBicaku2307200/chrome-extension-yt-playlist" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="case-body">
+      <section>
+        <h2>The problem</h2>
+        <p>Open tabs often serve as a "watch later" list. They are hard to organize, and closing one loses your place. When several play at once, such as music behind a tutorial, balancing them means visiting each tab.</p>
+        <p>The goal was to make saving a video quick enough to replace leaving the tab open, and to control every YouTube tab from one place. It also had to work without an account or a server.</p>
+      </section>
+
+      <section>
+        <h2>The solution</h2>
+        <ul>
+          <li><strong>Save from anywhere:</strong> a shortcut, a right-click, or <code>Alt</code> + click on a thumbnail.</li>
+          <li><strong>Clear the tabs:</strong> one button saves every open video and closes the tabs, with undo.</li>
+          <li><strong>Pick up again:</strong> the side panel keeps the order, tags and position, and plays the next video automatically.</li>
+          <li><strong>Mix the sound:</strong> each video tab has its own slider, and a tag can carry a default volume.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li><strong>Side panel (React).</strong> Shows the playlist and the mixer, and redraws when storage changes.</li>
+          <li><strong>YouTube content script.</strong> Reports progress and saves, and receives volume changes and notifications.</li>
+          <li><strong>Background worker.</strong> Receives typed messages from both and makes every change to Chrome storage. The other two never write storage themselves.</li>
+        </ul>
+        <p>The rules for playlists, volume and backups are plain functions with no browser calls, so they can be tested without Chrome.</p>
+      </section>
+
+      <section>
+        <h2>Challenges</h2>
+        <h3>Several tabs saving at once</h3>
+        <p>Each playing tab reports progress every five seconds. If two tabs read the list, change it and write it back together, one update is lost.</p>
+        <p><strong>Solution:</strong> only the background worker writes, and its updates run one at a time through a queue.</p>
+        <h3>YouTube changes the address before the video</h3>
+        <p>YouTube moves between videos without reloading the page, and the address changes before the player does. For a moment, progress from the old video could be saved against the new one.</p>
+        <p><strong>Solution:</strong> the script compares the address with the video ID YouTube has set on its watch page, and ignores progress until they match.</p>
+        <h3>Ads look like videos</h3>
+        <p>Ads play in the same player. An ad ending could mark a video as watched and skip to the next one.</p>
+        <p><strong>Solution:</strong> progress is ignored while the player is marked as showing an ad. Because that marker can disappear just before the ad's end event, the script also checks that the length matches the real video.</p>
+        <h3>Closing tabs safely</h3>
+        <p>Looking up titles takes time, and a tab can start playing or come into view in the meantime.</p>
+        <p><strong>Solution:</strong> tabs are checked again just before closing. Any that are playing sound, pinned, in view, or now on another video stay open. Undo restores the closed ones at their saved position.</p>
+        <h3>Removing the video that is playing</h3>
+        <p>Autoplay finds the next video from the current one's place in the list. Removing the current video loses that place.</p>
+        <p><strong>Solution:</strong> the next video is remembered at the moment of removal.</p>
+      </section>
+
+      <section>
+        <h2>Key decisions</h2>
+        <table>
+          <thead>
+            <tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Store everything locally</strong></td><td>No account, server or running cost</td><td>No sync between profiles or computers</td></tr>
+            <tr><td><strong>First tag sets the volume</strong></td><td>Videos can have many tags without conflicting volumes</td><td>Tag order matters</td></tr>
+            <tr><td><strong>Reuse the channel's last tags</strong></td><td>Less tagging by hand</td><td>A one-off tag carries over to that channel's next video</td></tr>
+            <tr><td><strong>Leave YouTube's volume alone by default</strong></td><td>Installing the extension changes nothing unexpectedly</td><td>The mixer must check for changes every two seconds</td></tr>
+            <tr><td><strong>Keep watched videos until removed</strong></td><td>Nothing disappears by itself</td><td>The list needs occasional cleaning</td></tr>
+          </tbody>
+        </table>
+        <p>The volume default changed during the build: the first plan set every tab to 100% unless told otherwise, which would have overridden the level already chosen in YouTube.</p>
+      </section>
+
+      <section>
+        <h2>Result</h2>
+        <p>Version 0.1.0 works, but is not published to the Chrome Web Store. All the planned features are built, in about 1,650 lines of code plus tests. The type check and all <strong>32 unit tests</strong> pass. They cover playlist, volume, backup and YouTube link logic.</p>
+        <p>There are no usage figures yet, and no automated tests in a real browser. The YouTube script also relies on YouTube's page structure, so a redesign could break progress tracking or volume control.</p>
+      </section>
+
+      <section>
+        <h2>What's next</h2>
+        <ul>
+          <li>Automated browser tests for the YouTube script</li>
+          <li>Group the mixer by window, with a button to jump to a tab</li>
+          <li>A small local helper app to share the list across Chrome profiles, if export and import proves too slow</li>
+        </ul>
+      </section>
+</main>
+
+<div class="case-end">
+  <a class="next" href="typing-trainer.html">Next case study →</a>
+  <p class="talk">Want to talk about this? <a href="mailto:luciano.bicaku2307@gmail.com">luciano.bicaku2307@gmail.com</a></p>
+</div>
+
+<footer>
+  <div>© 2026 · Luciano Bicaku · Tirana → World</div>
+  <div>Designed &amp; built with patience and too much coffee. <a href="https://github.com/LucianoBicaku2307200/portfolio-new" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const sunIcon = document.getElementById('sunIcon');
+  const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  const sunSVG  = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  let theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    sunIcon.innerHTML = t === 'dark' ? moonSVG : sunSVG;
+    try { localStorage.setItem('theme', t); } catch(e) {}
+  }
+  applyTheme(theme);
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+  });
+</script>
+</body>
+</html>
